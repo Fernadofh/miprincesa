@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi niña💗</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url(fondo.jpg) no-repeat center center fixed;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+  }
+  .container {
+    max-width: 600px;
+    width: 90%;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.5);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 2s ease;
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+  }
+  #lyric {
+    font-size: 1.3rem;
+    min-height: 80px;
+    margin: 20px 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  audio {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  /* corazones */
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: rise 6s linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💗Asi te quiero💗</h1>
+  <div id="lyric">Presiona Play 🎶</div>
+  <audio id="audio" controls>
+    <source src="morat.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+</div>
+
+<script>
+const cues = [
+  // tiempos en segundos
+  { t: 0, text: "Ahora me muero por gritar"},       
+  { t: 3.3, text: "Que desde que te vi"},       
+  { t: 5, text: "Quiero que aunque pase mi vida recuerden"},       
+  { t: 9, text: "Que sin condiciones siempre te seguí"},       
+        { t: 12, text: "Sé que unas se ganan y que otras se pierden"},
+            { t: 16, text: "Pero no me importa si te tengo a ti"},
+              { t: 18.60, text: "¿Qué pasa si brindamos otra vez?"},
+                { t: 22.5, text: "Porque después de tanto te encontré"},
+                  { t: 25.8, text: "Sé que unas se ganan y que otras se pierden"},
+                    { t: 29, text: "Pero no me importa si la vida es corta"},
+                      { t: 32, text: "Yo te tengo a ti"},
+
+                        { t: 36, text: "pero no me importa si la vida es corta"},
+                        { t: 38.5, text: "Yo te tengo a ti"},
+                        { t: 42.8, text: "pero no me importa si la vida es corta"},
+                        { t: 45.8, text: "Yo te tengo a ti"},
+
+                        { t: 47.2, text: "Desde que te di mi vida, te miro y casi reviento"},
+                        { t: 50.5, text: "Cargo una llama encendida y es como un presentimiento"},
+                        { t: 54.2, text: "De que como tú no hay nadie, por eso hice el juramento"},
+                           { t: 57.5, text: "De que aunque me falte el aire, siempre hay un aliento junto a ti"}
+];
+
+const audio = document.getElementById('audio');
+const lyric = document.getElementById('lyric');
+const charDelay = 35; 
+let lastIndex = -1;
+let animTimeouts = [];
+
+
+// Cuando termina la canción
+audio.addEventListener('ended', () => {
+    lyric.textContent = "Te quiero como no podrias imaginarte y como quizas no quiera a nadie, Nunca nunca te vayas de mi lado y cuidate siempre que este loco nesecita a su loquita bella";
+    // Opcional: mostrar un alert
+    // alert("¡La canción terminó!");
+});
+
+setInterval(() => {
+  if (audio.paused) return;
+  // multiplicamos segundos por 1000 para compararlo con currentTime en ms
+  const cur = Math.floor(audio.currentTime * 1000);
+  let idx = -1;
+  for (let i = 0; i < cues.length; i++) {
+    if (cues[i].t * 1000 <= cur) idx = i;
+    else break;
+  }
+  if (idx !== lastIndex && idx !== -1) {
+    showLine(cues[idx].text);
+    lastIndex = idx;
+  }
+}, 100);
+
+function showLine(text) {
+  animTimeouts.forEach(t => clearTimeout(t));
+  animTimeouts = [];
+  lyric.textContent = "";
+  for (let i = 0; i <= text.length; i++) {
+    const t = setTimeout(() => {
+      lyric.textContent = text.slice(0, i);
+    }, i * charDelay);
+    animTimeouts.push(t);
+  }
+}
+
+// corazones flotantes
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (40 + Math.random()*40) + "px";
+  heart.innerText = "💗";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 900);
+</script>
+</body>
+</html>
